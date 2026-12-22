@@ -1,0 +1,250 @@
+/* Only Glide's own dialog content. Window sizing, scrolling, focus trap and dismissal stay native. */
+.vc-glide-quick,
+.vc-glide-quick-brand {
+    --gl-q-ink: var(--text-strong, var(--header-primary, #f1f1f4));
+    --gl-q-soft: var(--text-subtle, var(--text-muted, #aaaab5));
+    --gl-q-accent: var(--text-brand, var(--brand-360, #abb0ff));
+    --gl-q-line: var(--border-subtle, rgba(125, 130, 147, .25));
+    --gl-q-surface: var(--background-surface-high, var(--background-secondary, #262629));
+    --gl-q-focus: var(--border-focus, #00a8fc);
+    color: var(--gl-q-ink);
+}
+
+.vc-glide-quick-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    vertical-align: middle;
+    text-align: start;
+}
+.vc-glide-quick-mark {
+    display: grid;
+    place-items: center;
+    inline-size: 46px;
+    block-size: 46px;
+    flex: none;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--gl-q-accent) 13%, var(--gl-q-surface));
+    color: var(--gl-q-accent);
+}
+.vc-glide-quick-brandname {
+    display: grid;
+    gap: 1px;
+    font: inherit;
+    font-size: 26px;
+    font-weight: 720;
+    letter-spacing: -.025em;
+    line-height: 1.12;
+}
+.vc-glide-quick-brandname > span {
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 520;
+    letter-spacing: 0;
+    color: var(--gl-q-soft);
+}
+.vc-glide-quick {
+    display: grid;
+    min-inline-size: 0;
+    container-type: inline-size;
+    gap: 18px;
+    padding: 2px 0 8px;
+    text-align: start;
+}
+.vc-glide-quick *, .vc-glide-quick *::before { box-sizing: border-box; }
+.vc-glide-quick h3 {
+    margin: 0;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.35;
+    color: var(--gl-q-ink);
+}
+.vc-glide-quick-tempo {
+    padding: 14px 15px;
+    border: 1px solid var(--gl-q-line);
+    border-radius: 13px;
+    background: var(--gl-q-surface);
+}
+.vc-glide-quick-tempo h3 { display: flex; align-items: center; gap: 8px; margin-block-end: 10px; }
+.vc-glide-quick-tempo h3 > svg { color: var(--gl-q-accent); }
+.vc-glide-quick-speeds,
+.vc-glide-quick-sections { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.vc-glide-quick-speeds {
+    border: 1px solid var(--gl-q-line);
+    padding: 3px;
+    border-radius: 9px;
+    background: var(--background-base-lower, var(--background-tertiary, #1d1d21));
+}
+.vc-glide-quick-preset { position: relative; min-inline-size: 0; cursor: pointer; }
+.vc-glide-quick-preset input { position: absolute; inset: 0; z-index: 1; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.vc-glide-quick-preset span,
+.vc-glide-quick-sections button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 3px 4px;
+    min-inline-size: 0;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    color: var(--gl-q-soft);
+}
+.vc-glide-quick-preset span { min-block-size: 34px; border-radius: 6px; }
+.vc-glide-quick-preset svg, .vc-glide-quick-sections svg { flex: none; }
+.vc-glide-quick-preset:hover span { color: var(--gl-q-ink); }
+.vc-glide-quick-preset input:checked + span {
+    color: var(--gl-q-ink);
+    box-shadow: inset 0 0 0 1px var(--gl-q-line);
+    background-color: var(--background-surface-highest, var(--background-modifier-selected, #414147));
+}
+.vc-glide-quick-preset input:checked + span svg { color: var(--gl-q-accent); }
+.vc-glide-quick-sections { border-block-end: 1px solid var(--gl-q-line); gap: 2px; }
+.vc-glide-quick-sections button {
+    appearance: none;
+    position: relative;
+    min-block-size: 42px;
+    border: 0;
+    border-radius: 6px 6px 0 0;
+    background: transparent;
+    cursor: pointer;
+}
+.vc-glide-quick-sections button:hover { color: var(--gl-q-ink); background: var(--background-modifier-hover, rgba(128,128,140,.1)); }
+.vc-glide-quick-sections button[aria-selected="true"] { color: var(--gl-q-ink); }
+.vc-glide-quick-sections button[aria-selected="true"] > svg { color: var(--gl-q-accent); }
+.vc-glide-quick-sections button[aria-selected="true"]::after {
+    position: absolute; content: ""; inset-inline: 8px; bottom: -1px; block-size: 3px;
+    border-radius: 3px 3px 0 0; background-color: var(--gl-q-accent);
+}
+.vc-glide-quick-preset input:focus-visible + span,
+.vc-glide-quick-sections button:focus-visible, .vc-glide-quick-panel:focus-visible {
+    outline: 2px solid var(--gl-q-focus); outline-offset: -2px;
+}
+.vc-glide-quick-panel { min-inline-size: 0; border-radius: 9px; }
+.vc-glide-quick-panel[hidden] { display: none; }
+.vc-glide-quick-sectionhead {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 4px 12px; flex-wrap: wrap; margin-block-end: 10px;
+}
+.vc-glide-quick-sectionhead h3 { font-size: 17px; }
+.vc-glide-quick-count { font-size: 12px; line-height: 1.4; font-weight: 520; color: var(--gl-q-soft); }
+.vc-glide-quick-list, .vc-glide-quick-theme {
+    padding-inline: 14px; border: 1px solid var(--gl-q-line);
+    border-radius: 12px; background: var(--gl-q-surface);
+}
+.vc-glide-quick-theme { margin-block-start: 10px; background: transparent; }
+.vc-glide-quick-row { display: grid; grid-template-columns: 35px minmax(0, 1fr) max-content; align-items: center; gap: 12px; padding: 12px 0; }
+.vc-glide-quick-row + .vc-glide-quick-row { border-block-start: 1px solid var(--gl-q-line); }
+.vc-glide-quick-feature-icon {
+    display: grid; place-items: center; inline-size: 35px; block-size: 35px;
+    color: var(--gl-q-soft); border-radius: 10px;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.vc-glide-quick-row[data-checked="true"] .vc-glide-quick-feature-icon { color: var(--gl-q-accent); }
+.vc-glide-quick-rowcopy { min-inline-size: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.vc-glide-quick-rowcopy label { font-size: 14px; font-weight: 630; line-height: 1.35; cursor: pointer; }
+.vc-glide-quick-rowcopy > span { color: var(--gl-q-soft); font-size: 13px; line-height: 1.4; }
+@container (max-width: 460px) {
+    .vc-glide-quick-preset span, .vc-glide-quick-sections button { gap: 4px; }
+    .vc-glide-quick-preset svg { display: none; }
+    .vc-glide-quick-tempo { padding: 11px; }
+}
+@container (max-width: 360px) {
+    .vc-glide-quick-sections button { flex-direction: column; min-block-size: 52px; font-size: 12px; }
+    .vc-glide-quick-speeds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vc-glide-quick-preset svg { display: block; }
+    .vc-glide-quick-list, .vc-glide-quick-theme { padding-inline: 10px; }
+    .vc-glide-quick-row { grid-template-columns: 26px minmax(0, 1fr) max-content; gap: 8px; }
+    .vc-glide-quick-feature-icon { inline-size: 26px; block-size: 30px; border-radius: 7px; }
+}
+@container (max-width: 285px) {
+    .vc-glide-quick-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vc-glide-quick-preset svg { display: none; }
+    .vc-glide-quick-row { grid-template-columns: 19px minmax(0, 1fr) max-content; gap: 6px; }
+    .vc-glide-quick-feature-icon { inline-size: 19px; block-size: 24px; background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .vc-glide-quick .vc-switch-indicator, .vc-glide-quick .vc-switch-thumb { transition: none; }
+}
+@media (forced-colors: active) {
+    .vc-glide-quick-preset input:checked + span, .vc-glide-quick-sections button[aria-selected="true"] {
+        outline: 2px solid Highlight; outline-offset: -2px;
+    }
+}
+
+/* Native locale may use longer words, a non-Latin script, or a right-to-left flow. */
+.vc-glide-quick-sections button > span,
+.vc-glide-quick-preset bdi { min-inline-size: 0; overflow-wrap: anywhere; hyphens: auto; }
+.vc-glide-quick[dir="rtl"] .vc-switch-indicator { direction: ltr; }
+
+/* A stable pane keeps the header, tabs and focus targets in place as sections change length. */
+.vc-glide-quick-panel {
+    box-sizing: border-box;
+    block-size: clamp(11rem, 50dvh, 23rem);
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thin-thumb, var(--gl-q-line)) transparent;
+    padding-inline-end: 3px;
+}
+@keyframes vc-glide-quick-section-enter {
+    from { opacity: .8; translate: 0 3px; }
+    to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .vc-glide-quick-panel[data-reveal="true"] :is(.vc-glide-quick-sectionhead, .vc-glide-quick-rowcopy) {
+        animation: vc-glide-quick-section-enter var(--gl-q-section-time, 170ms) cubic-bezier(.18,.7,.25,1);
+    }
+    /* Discord's Reduce Motion setting is independent of the OS preference. */
+    .reduce-motion .vc-glide-quick-panel[data-reveal="true"] :is(.vc-glide-quick-sectionhead, .vc-glide-quick-rowcopy) {
+        animation: none;
+    }
+}
+
+.vc-glide-quick-quality {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+    gap: 5px 16px; border-block-start: 1px solid var(--gl-q-line);
+    margin-block-start: 11px; padding-block-start: 11px;
+}
+.vc-glide-quick-quality-info { display: grid; min-inline-size: 0; gap: 2px; overflow-wrap: anywhere; }
+.vc-glide-quick-quality-info label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 650; line-height: 1.4; }
+.vc-glide-quick-quality-info svg { flex: none; color: var(--gl-q-accent); }
+.vc-glide-quick-quality-info span { font-size: 12px; line-height: 1.4; color: var(--gl-q-soft); }
+.vc-glide-quick-quality select {
+    box-sizing: border-box; max-inline-size: 100%; min-inline-size: 7rem; min-block-size: 33px;
+    font: inherit; font-size: 13px; font-weight: 600; padding: 3px 7px;
+    color: var(--gl-q-ink); background: var(--background-base-lower, var(--gl-q-surface));
+    border: 1px solid var(--gl-q-line); border-radius: 6px; cursor: pointer;
+}
+.vc-glide-quick-quality select:focus-visible { outline: 2px solid var(--gl-q-focus); outline-offset: 1px; }
+@container (max-width: 360px) {
+    .vc-glide-quick-quality { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .vc-glide-quick-quality select { inline-size: 100%; min-inline-size: 0; }
+}
+
+/* Configures collection files; never paints or installs a Discord theme itself. */
+.vc-glide-quick-collection {
+    display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: 5px 12px; align-items: center; padding: 11px 13px;
+    margin-block-end: 10px; background: var(--gl-q-surface);
+    border: 1px solid var(--gl-q-line); border-radius: 12px;
+}
+.vc-glide-quick-collection label { display: flex; align-items: center; min-inline-size: 0; gap: 8px; overflow-wrap: anywhere; font-size: 14px; font-weight: 640; line-height: 1.35; }
+.vc-glide-quick-collection label > svg { flex: none; color: var(--gl-q-accent); }
+.vc-glide-quick-collection-controls { display: grid; grid-template-columns: minmax(0, 1fr) 34px; gap: 6px; align-items: center; }
+.vc-glide-quick-collection select, .vc-glide-quick-refresh {
+    min-block-size: 34px; min-inline-size: 0; inline-size: 100%; color: var(--gl-q-ink);
+    background-color: var(--background-base-lower, var(--gl-q-surface)); border: 1px solid var(--gl-q-line); border-radius: 6px;
+    font: inherit; font-size: 13px; font-weight: 550; cursor: pointer;
+}
+.vc-glide-quick-collection select { padding: 3px 6px; text-overflow: ellipsis; }
+.vc-glide-quick-refresh { display: grid; place-items: center; padding: 0; }
+.vc-glide-quick-refresh:hover:enabled { color: var(--gl-q-accent); }
+.vc-glide-quick-collection :is(select,button):disabled { opacity: .63; cursor: default; }
+.vc-glide-quick-collection :is(select,button):focus-visible { outline: 2px solid var(--gl-q-focus); outline-offset: 1px; }
+#vc-glide-collection-status { grid-column: 1/-1; font-size: 12px; line-height: 1.4; color: var(--gl-q-soft); overflow-wrap: anywhere; }
+#vc-glide-collection-status:empty { display: none; }
+@container (max-width: 430px) { .vc-glide-quick-collection { grid-template-columns: minmax(0, 1fr); } }

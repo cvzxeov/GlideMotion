@@ -1,0 +1,71 @@
+/* Discord temporarily hides this shared Focus/rail wrapper while sizing a stream. */
+.callContainer_hbKzX7 .root_FowdXv > .tileWrapper_FowdXv:has(.focusedVideo_QKgWuD) {
+    opacity: 1 !important;
+}
+
+[data-glide-flight-unclip] {
+    overflow: visible !important;
+}
+
+[data-glide-incoming-visible] {
+    opacity: 1 !important;
+}
+
+.vc-glide-handoff {
+    position: fixed;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.vc-glide-handoff > span {
+    display: block;
+    position: absolute;
+    border-radius: 12px;
+    background: var(--background-surface-high, var(--background-secondary, #262831));
+}
+
+/* Discord writes "transition: box-shadow 50ms ease-out" inline on every voice
+ * level update. Override only its timing, not its shadow, color, or state.
+ * The voice-effects sibling is rendered for user tiles, never stream tiles;
+ * it also works when a tile predates Glide's optional data attribute. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    :root:not(.reduce-motion, .enable-forced-colors, [data-glide-speaking-off]) :is(
+        [data-glide-tile^='[2,'] .border_7NOr2f:not(.voiceChannelEffect_7NOr2f),
+        .voiceChannelEffectsContainer_7NOr2f ~ .border_7NOr2f:not(.voiceChannelEffect_7NOr2f),
+        .callContainer_hbKzX7 .callAvatarMaskContainer_NdapwK > .border_NdapwK,
+        .voiceUser_YUoOxm .avatar_YUoOxm:not(.ringing_YUoOxm)
+    ):not([style*="--brand-500"]) {
+        transition: box-shadow var(--glide-speaking-out, 300ms) cubic-bezier(.25, .08, .3, 1) !important;
+    }
+
+    :root:not(.reduce-motion, .enable-forced-colors, [data-glide-speaking-off]) :is(
+        [data-glide-tile^='[2,'] .border_7NOr2f:not(.voiceChannelEffect_7NOr2f),
+        .voiceChannelEffectsContainer_7NOr2f ~ .border_7NOr2f:not(.voiceChannelEffect_7NOr2f),
+        .callContainer_hbKzX7 .callAvatarMaskContainer_NdapwK > .border_NdapwK,
+        .voiceUser_YUoOxm .avatar_YUoOxm:not(.ringing_YUoOxm)
+    )[style*="--status-speaking"] {
+        transition-duration: var(--glide-speaking-in, 175ms) !important;
+    }
+}
+
+/* Don't animate even when Discord sets the 50ms transition inline. */
+@media (prefers-reduced-motion: reduce) {
+    :root:not([data-glide-speaking-off]) :is(
+        [data-glide-tile^='[2,'] .border_7NOr2f:not(.voiceChannelEffect_7NOr2f),
+        .voiceChannelEffectsContainer_7NOr2f ~ .border_7NOr2f:not(.voiceChannelEffect_7NOr2f),
+        .callContainer_hbKzX7 .callAvatarMaskContainer_NdapwK > .border_NdapwK,
+        .voiceUser_YUoOxm .avatar_YUoOxm:not(.ringing_YUoOxm)
+    ):not([style*="--brand-500"]) {
+        transition-duration: 0s !important;
+    }
+}
+
+:root.reduce-motion:not([data-glide-speaking-off]) :is(
+    [data-glide-tile^='[2,'] .border_7NOr2f:not(.voiceChannelEffect_7NOr2f),
+    .voiceChannelEffectsContainer_7NOr2f ~ .border_7NOr2f:not(.voiceChannelEffect_7NOr2f),
+    .callContainer_hbKzX7 .callAvatarMaskContainer_NdapwK > .border_NdapwK,
+    .voiceUser_YUoOxm .avatar_YUoOxm:not(.ringing_YUoOxm)
+):not([style*="--brand-500"]) {
+    transition-duration: 0s !important;
+}
